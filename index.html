@@ -1,44 +1,6 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sebas' Birthday Quest</title>
-    <style>
-        body {
-            background: #171122;
-            color: #e6d2ff;
-            font-family: monospace;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        h1 {
-            font-size: 32px;
-        }
-
-        button {
-            background: #bda3ee;
-            color: #171122;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>👻 SEBAS' BIRTHDAY QUEST 👻</h1>
-    <p>A special adventure for my favorite Player 1.</p>
-    <p>Player 1: Sebas</p>
-    <p>Player 2: Dani</p>
-
-    <button onclick="alert('Welcome, birthday boy!')">
-        PRESS START
-    </button>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#181425"><title>Dos fantasmas y una aventura</title><style>
+*{box-sizing:border-box}body{margin:0;background:#181425;color:#fff0db;font-family:monospace}main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;position:relative;isolation:isolate}canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}main:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,#181425bb 65%,#181425);z-index:-1}.panel{width:min(100%,390px);text-align:center}h1{font-size:clamp(28px,6vw,44px);line-height:1.1;letter-spacing:2px;text-shadow:3px 3px #38294f;margin:12px 0}h1 span{display:block;font-size:.65em;color:#c9b5e8;margin-top:8px}small{color:#c9b5e8;letter-spacing:2px}p{line-height:1.7;color:#e0cce9}button{display:block;width:100%;padding:14px;margin:10px 0;background:#38294f;color:#fff0db;border:2px solid #8874b5;box-shadow:0 4px #171122;font: bold 15px monospace;cursor:pointer}button:hover,button:focus-visible{background:#594476;outline:2px solid #eba9c3}button:disabled{opacity:.4;cursor:default}.primary{background:#c9b5e8;color:#21182f}footer{margin-top:24px;font-size:10px;color:#c9b5e8;letter-spacing:2px}.ghosts{width:230px;max-width:80%;height:auto;overflow:visible;margin:10px auto;display:block}.float{animation:float 3s ease-in-out infinite}.float2{animation:float 3s .4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}.heart{animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.5}}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main><canvas id="forest" aria-hidden="true"></canvas><section class="panel" id="home"><small>✦ EDICIÓN DE CUMPLEAÑOS ✦</small><svg class="ghosts" viewBox="0 0 160 90" aria-hidden="true" shape-rendering="crispEdges"><ellipse cx="80" cy="82" rx="64" ry="5" fill="#171122" opacity=".6"/><g class="float"><path d="M16 68V31H22V20H32V14H52V20H62V31H68V68H58V62H48V72H36V62H26V68Z" fill="#e0e6f7"/><path d="M25 34H39V47H25ZM45 34H59V47H45ZM39 39H45" stroke="#30263f" stroke-width="3" fill="none"/><path d="M30 38H34V44H30ZM50 38H54V44H50ZM39 51H45V54H39Z" fill="#30263f"/><path d="M24 50H32V54H24ZM52 50H60V54H52Z" fill="#eba9c3"/><path d="M65 55H80V60H65Z" fill="#e0e6f7"/></g><g class="float2"><path d="M92 68V31H98V20H108V14H128V20H138V31H144V68H134V62H124V72H112V62H102V68Z" fill="#fff0f5"/><path d="M106 36H111V46H106ZM125 36H130V46H125ZM115 51H121V54H115Z" fill="#30263f"/><path d="M100 50H110V54H100ZM126 50H136V54H126Z" fill="#eba9c3"/><path d="M120 10H128V14H134V10H142V25H134V21H128V25H120Z" fill="#963f65"/><path d="M80 55H95V60H80Z" fill="#fff0f5"/></g><path class="heart" d="M80 25L68 13V7H76L80 11L84 7H92V13Z" fill="#eba9c3"/></svg><h1>DOS FANTASMAS<span>Y UNA AVENTURA</span></h1><p>Hay aventuras que solo valen la pena si son contigo.</p><button class="primary" id="start">▶ Nueva aventura</button><button id="resume">Continuar aventura</button><button id="settings">Configuración</button><button id="credits">Créditos</button><footer>DANI &amp; NOVA STUDIOS · V0.2</footer></section><section class="panel" id="other" hidden><h1 id="heading"></h1><p id="message"></p><div id="controls"></div><button id="back">← Volver al menú</button></section></main><script>
+const $=id=>document.getElementById(id);const key='fantasmas-v02';let saved=false,music=false,ctx,timer;try{saved=localStorage.getItem(key)==='intro'}catch{}$('resume').disabled=!saved;function screen(title,msg){$('home').hidden=true;$('other').hidden=false;$('heading').textContent=title;$('message').textContent=msg;$('controls').replaceChildren()}function btn(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;$('controls').append(b);return b}function intro(){saved=true;try{localStorage.setItem(key,'intro')}catch{}$('resume').disabled=false;screen('El comienzo','En un valle encantado vivían dos fantasmitas que habían encontrado su lugar favorito en el mundo: el uno al lado del otro. Hoy comienza una aventura muy especial.');btn('✦ Explorar el valle',()=>{screen('Próximamente','Las misiones del cumpleaños están en construcción. ¡La aventura apenas comienza!')})}$('start').onclick=intro;$('resume').onclick=intro;$('back').onclick=()=>{$('other').hidden=true;$('home').hidden=false};$('credits').onclick=()=>screen('Créditos','Dirección creativa: Dani. Desarrollo: Dani & Nova Studios. Dedicado a Sebas, mi jugador favorito.');$('settings').onclick=()=>{screen('Configuración','Personaliza tu aventura.');let b=btn('Música: '+(music?'activada':'desactivada'),async()=>{try{if(music){clearInterval(timer);music=false;await ctx.suspend()}else{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();music=true;play();timer=setInterval(play,4800)}b.textContent='Música: '+(music?'activada':'desactivada')}catch{b.textContent='Audio no disponible'}})};function play(){let notes=[261.63,329.63,392,440,392,329.63,293.66,329.63];notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.6;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.06);g.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.58)})}
+const c=$('forest'),g=c.getContext('2d');c.width=320;c.height=240;const stars=Array.from({length:65},(_,i)=>[(i*73+19)%320,(i*47+7)%140,i%3+1]);function tree(x,y,s,col){g.fillStyle=col;for(let j=0;j<5;j++){let w=(j+1)*s;g.fillRect(x-w/2,y+j*s*.55,w,s*.65)}g.fillRect(x-s*.15,y+s*3,s*.3,s)}function draw(t){let grad=g.createLinearGradient(0,0,0,240);grad.addColorStop(0,'#181425');grad.addColorStop(1,'#59436e');g.fillStyle=grad;g.fillRect(0,0,320,240);g.fillStyle='#e9d8f4';g.beginPath();g.arc(245,43,22,0,7);g.fill();g.fillStyle='#211a35';g.beginPath();g.arc(254,36,21,0,7);g.fill();stars.forEach(([x,y,s],i)=>{g.globalAlpha=.35+.6*(1+Math.sin(t/1000+i))/2;g.fillStyle='#fff0db';g.fillRect(x,y,s,s)});g.globalAlpha=1;for(let i=0;i<14;i++)tree(i*26,95+(i*17)%30,14,'#39304f');for(let i=0;i<9;i++)tree(i*42-8,125+(i*13)%25,22,'#27233d');g.fillStyle='#211d34';g.fillRect(0,190,320,50);for(let i=0;i<18;i++){g.fillStyle='#ebc999';g.globalAlpha=.3+.6*(1+Math.sin(t/700+i))/2;g.fillRect((i*43+Math.sin(t/1500+i)*7+320)%320,155+(i*19)%65+Math.cos(t/1100+i)*4,2,2)}g.globalAlpha=1;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(draw)}requestAnimationFrame(draw);
+</script></body></html>
